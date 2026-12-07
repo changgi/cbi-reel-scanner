@@ -1,0 +1,221 @@
+{
+ "generated_at": "2026-12-08T08:04:26",
+ "synthetic": true,
+ "note": "모든 프레임·길이·수치는 합성 표본입니다. 실제 NARA 릴이 아닙니다.",
+ "montage": {
+  "src": "montage-sample.jpg",
+  "width": 1920,
+  "height": 270,
+  "cols": 8,
+  "rows": 2,
+  "cell_w": 240,
+  "cell_h": 135,
+  "interval": 8,
+  "cells": [
+   {
+    "index": 1,
+    "row": 1,
+    "col": 1,
+    "timecode": "00:00:00",
+    "seconds": 0
+   },
+   {
+    "index": 2,
+    "row": 1,
+    "col": 2,
+    "timecode": "00:00:08",
+    "seconds": 8
+   },
+   {
+    "index": 3,
+    "row": 1,
+    "col": 3,
+    "timecode": "00:00:16",
+    "seconds": 16
+   },
+   {
+    "index": 4,
+    "row": 1,
+    "col": 4,
+    "timecode": "00:00:24",
+    "seconds": 24
+   },
+   {
+    "index": 5,
+    "row": 1,
+    "col": 5,
+    "timecode": "00:00:32",
+    "seconds": 32
+   },
+   {
+    "index": 6,
+    "row": 1,
+    "col": 6,
+    "timecode": "00:00:40",
+    "seconds": 40
+   },
+   {
+    "index": 7,
+    "row": 1,
+    "col": 7,
+    "timecode": "00:00:48",
+    "seconds": 48
+   },
+   {
+    "index": 8,
+    "row": 1,
+    "col": 8,
+    "timecode": "00:00:56",
+    "seconds": 56
+   },
+   {
+    "index": 9,
+    "row": 2,
+    "col": 1,
+    "timecode": "00:01:04",
+    "seconds": 64
+   },
+   {
+    "index": 10,
+    "row": 2,
+    "col": 2,
+    "timecode": "00:01:12",
+    "seconds": 72
+   },
+   {
+    "index": 11,
+    "row": 2,
+    "col": 3,
+    "timecode": "00:01:20",
+    "seconds": 80
+   },
+   {
+    "index": 12,
+    "row": 2,
+    "col": 4,
+    "timecode": "00:01:28",
+    "seconds": 88
+   },
+   {
+    "index": 13,
+    "row": 2,
+    "col": 5,
+    "timecode": "00:01:36",
+    "seconds": 96
+   },
+   {
+    "index": 14,
+    "row": 2,
+    "col": 6,
+    "timecode": "00:01:44",
+    "seconds": 104
+   },
+   {
+    "index": 15,
+    "row": 2,
+    "col": 7,
+    "timecode": "00:01:52",
+    "seconds": 112
+   },
+   {
+    "index": 16,
+    "row": 2,
+    "col": 8,
+    "timecode": "00:02:00",
+    "seconds": 120
+   }
+  ]
+ },
+ "reels": [
+  {
+   "naid": 24217,
+   "lid": "111-ADC-10455",
+   "adc": 10455,
+   "title": "PUSH SOUTH",
+   "duration_s": 612.0,
+   "size_mb": 184.3,
+   "frames": 77,
+   "cols": 8,
+   "interval_s": 8,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "naid": 23473,
+   "lid": "111-ADC-9708",
+   "adc": 9708,
+   "title": "CONVOY WORLD WAR II IN CHINA",
+   "duration_s": 593.8,
+   "size_mb": 167.9,
+   "frames": 75,
+   "cols": 8,
+   "interval_s": 8,
+   "status": "OK",
+   "note": "서울기록원 IT137 원 릴 특정 — 길이 593.8s ≈ 9:55 일치"
+  },
+  {
+   "naid": 24011,
+   "lid": "111-ADC-10467",
+   "adc": 10467,
+   "title": "MITCHINA (미치나)",
+   "duration_s": 421.4,
+   "size_mb": 121.0,
+   "frames": 53,
+   "cols": 8,
+   "interval_s": 8,
+   "status": "OK",
+   "note": "여성 장면 미검출 (부정적 실측)"
+  },
+  {
+   "naid": 24302,
+   "lid": "111-ADC-10490",
+   "adc": 10490,
+   "title": "(카탈로그 미등재)",
+   "status": "레코드 조회 실패",
+   "error": "NAID 역조회 실패 — 카탈로그 표기 확인 필요"
+  }
+ ],
+ "plans": [
+  {
+   "label": "1단계 광역 스크리닝",
+   "interval": 12,
+   "effective_interval": 12,
+   "frames": 50,
+   "cols": 8,
+   "rows": 7,
+   "montage_px": [
+    2880,
+    1414
+   ],
+   "note": ""
+  },
+  {
+   "label": "2단계 정밀 재판독",
+   "interval": 3,
+   "effective_interval": 3,
+   "frames": 200,
+   "cols": 8,
+   "rows": 25,
+   "montage_px": [
+    5120,
+    9000
+   ],
+   "note": ""
+  },
+  {
+   "label": "장릴(2시간)",
+   "interval": 8,
+   "effective_interval": 30,
+   "frames": 240,
+   "cols": 8,
+   "rows": 30,
+   "montage_px": [
+    2880,
+    6060
+   ],
+   "note": "장릴 보호: 간격 8→30초 자동 확대"
+  }
+ ],
+ "report_preview": "<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\">\n<title>CBI 릴 판독 보고서</title><style>\nbody{font-family:'Malgun Gothic',sans-serif;max-width:1200px;margin:0 auto;\n     padding:32px 20px;background:#fafafa;color:#222;line-height:1.6}\nh1{font-size:1.5em;border-bottom:3px solid #4a6fa5;padding-bottom:8px}\n.meta{color:#777;font-size:.9em;margin-bottom:24px}\n.reel{background:#fff;border:1px solid #ddd;border-radius:8px;\n      padding:16px;margin-bottom:20px}\n.reel h2{font-size:1.05em;margin:0 0 6px}\n.reel .info{font-size:.85em;color:#555;margin-bottom:10px}\n.reel img{max-width:100%;border:1px solid #ccc}\n.fail{background:#fff4f4;border-color:#e0b4b4}\n.hint{font-size:.8em;color:#888;margin-top:6px}\na{color:#4a6fa5}\n.ethics{background:#fffbe6;border:1px solid #e6d78a;border-radius:8px;\n        padding:12px 16px;font-size:.85em;margin-bottom:24px}\n</style></head><body>\n<h1>CBI 릴 원격 판독 보고서</h1>\n<div class=\"meta\">생성 2026-12-08 08:04 ·\n전체 4릴 (판독 성공 3, 실패/미공개 1)</div>\n<div class=\"ethics\"><b>윤리 고지</b> — 판독 대상에 전쟁 피해자가 포함될 수 있다. 본 보고서와 몽타주는 연구 목적 내부 검토용으로만 다루고, 공개·게재 시 소장기관 이용조건과 피해자 존엄 원칙(실명·이미지 취급 제한)을 반드시 준수할 것.</div>\n<div class=\"reel\"><h2>111-ADC-10455 — PUSH SOUTH</h2><div class=\"info\">612.0초 · 184.3MB · 프레임 77개 · 간격 8초 · <a href=\"https://catalog.archives.gov/id/24217\" target=\"_blank\">NARA 카탈로그 (NAID 24217)</a></div><a href=\"montage-sample.jpg\" target=\"_blank\"><img src=\"montage-sample.jpg\" loading=\"lazy\" alt=\"111-ADC-10455\"></a><div class=\"hint\">몽타주 셀 (r,c) → 타임코드 = ((r-1)*8+c-1)*8초</div></div><div class=\"reel\"><h2>111-ADC-10467 — MITCHINA (미치나)</h2><div class=\"info\">421.4초 · 121.0MB · 프레임 53개 · 간격 8초 · <a href=\"https://catalog.archives.gov/id/24011\" target=\"_blank\">NARA 카탈로그 (NAID 24011)</a></div><a href=\"montage-sample.jpg\" target=\"_blank\"><img src=\"montage-sample.jpg\" loading=\"lazy\" alt=\"111-ADC-10467\"></a><div class=\"hint\">몽타주 셀 (r,c) → 타임코드 = ((r-1)*8+c-1)*8초 · 여성 장면 미검출 (부정적 실측)</div></div><div class=\"reel fail\"><h2>111-ADC-10490 — (카탈로그 미등재)</h2><div class=\"info\">상태: 레코드 조회 실패 — NAID 역조회 실패 — 카탈로그 표기 확인 필요 · <a href=\"https://catalog.archives.gov/id/24302\" target=\"_blank\">NAID 24302</a></div></div><div class=\"reel\"><h2>111-ADC-9708 — CONVOY WORLD WAR II IN CHINA</h2><div class=\"info\">593.8초 · 167.9MB · 프레임 75개 · 간격 8초 · <a href=\"https://catalog.archives.gov/id/23473\" target=\"_blank\">NARA 카탈로그 (NAID 23473)</a></div><a href=\"montage-sample.jpg\" target=\"_blank\"><img src=\"montage-sample.jpg\" loading=\"lazy\" alt=\"111-ADC-9708\"></a><div class=\"hint\">몽타주 셀 (r,c) → 타임코드 = ((r-1)*8+c-1)*8초 · 서울기록원 IT137 원 릴 특정 — 길이 593.8s ≈ 9:55 일치</div></div>\n</body></html>",
+ "ethic": "판독 대상에 전쟁 피해자가 포함될 수 있습니다. 프레임·몽타주·보고서는 연구 목적 내부 검토용으로만 다루고, 공개·게재 시 소장기관 이용조건과 피해자 존엄 원칙을 준수하십시오."
+}

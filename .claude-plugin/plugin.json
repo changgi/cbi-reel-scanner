@@ -1,0 +1,10 @@
+{
+  "name": "cbi-reel-scanner",
+  "version": "2.1.0",
+  "description": "NARA 필름 릴 원격 판독 — 스트리밍 프레임 몽타주, 타임코드 번인, HTML 판독 보고서",
+  "author": { "name": "송창기", "url": "https://github.com/changgi" },
+  "homepage": "https://github.com/changgi/cbi-reel-scanner",
+  "license": "MIT",
+  "skills": ["./skills/reel-screening", "./skills/archive-film-ethics"],
+  "keywords": ["nara", "film", "archives", "montage", "research"]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="릴 판독">
+  <rect width="64" height="64" rx="13" fill="#0b0c0e"/>
+  <rect x="8" y="18" width="48" height="28" rx="4" fill="none" stroke="#e8b25c" stroke-width="2.5"/>
+  <g fill="#e8b25c">
+    <rect x="14" y="12" width="6" height="6" rx="1"/>
+    <rect x="24" y="12" width="6" height="6" rx="1"/>
+    <rect x="34" y="12" width="6" height="6" rx="1"/>
+    <rect x="44" y="12" width="6" height="6" rx="1"/>
+    <rect x="14" y="46" width="6" height="6" rx="1"/>
+    <rect x="24" y="46" width="6" height="6" rx="1"/>
+    <rect x="34" y="46" width="6" height="6" rx="1"/>
+    <rect x="44" y="46" width="6" height="6" rx="1"/>
+  </g>
+  <path d="M28 26l12 7-12 7z" fill="#d2705a"/>
+</svg>

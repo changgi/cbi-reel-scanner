@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbi-reel-scanner"
+version = "2.1.0"
+description = "NARA 육군 동영상(111-ADC) 릴 원격 배치 판독기 — 스트리밍 프레임 몽타주 + HTML 판독 보고서"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "송창기", email = "warpies@gmail.com" }]
+keywords = ["nara", "archives", "film", "montage", "ffmpeg", "archival-research"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Multimedia :: Video",
+]
+
+# 외부 파이썬 패키지 의존성 없음 (표준 라이브러리만 사용)
+# 시스템 요구사항: ffmpeg / ffprobe (PATH)
+dependencies = []
+
+[project.scripts]
+reel-scan = "cbi_reel_scanner.cli:main"
+
+[project.urls]
+Repository = "https://github.com/changgi/cbi-reel-scanner"
+Documentation = "https://cbi.archives.ai.kr"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q"]

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cbi-reel-scanner — NARA 필름 릴, 내려받지 않고 먼저 훑어봅니다</title>
+<meta name="description" content="미국 국립기록관리청(NARA) 111-ADC 릴을 스트리밍으로 읽어 N초 간격 프레임 몽타주 1장으로 만드는 원격 판독기. 이어하기·타임코드 번인·HTML 판독 보고서 포함.">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:title" content="cbi-reel-scanner — 원격 릴 판독기">
+<meta property="og:description" content="릴 1편 184MB를 받지 않고 77프레임 몽타주 1장으로. 판독 콘솔에서 셀→타임코드를 직접 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cbi.archives.ai.kr/">
+<meta property="og:image" content="https://cbi.archives.ai.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cbi.archives.ai.kr/og.png">
+<link rel="canonical" href="https://cbi.archives.ai.kr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="shell topbar__inner">
+    <a class="brand" href="#top" aria-label="처음으로">
+      <span class="brand__mark" aria-hidden="true">▶</span>
+      <span>cbi-reel-scanner <small>v2.1</small></span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#console">판독 콘솔</a>
+      <a href="#plan">용량 설계</a>
+      <a href="#workflow">2단계 운용</a>
+      <a href="#cli">설치·실행</a>
+      <a href="#skills">스킬·하네스</a>
+    </nav>
+    <a class="cta" href="https://github.com/changgi/cbi-reel-scanner">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero shell" aria-labelledby="hero-title">
+    <p class="kicker"><i aria-hidden="true"></i> NARA 육군 동영상(111-ADC) · 스트리밍 판독 · 표준 라이브러리만</p>
+    <h1 id="hero-title">릴을 내려받지 않고, <em>먼저 훑어봅니다</em>.</h1>
+    <p class="lead">
+      NARA 카탈로그의 릴 MP4를 통째로 받지 않고 ffmpeg가 URL을 직접 읽어 <b>N초 간격 프레임</b>을
+      뽑아 릴당 몽타주 1장으로 만듭니다. 연구자는 몽타주만 훑고, 유력한 릴만 정밀 재판독합니다.
+      2017년 현지에서 영사기를 돌려야 했던 병목을 원격 배치 처리로 바꾼 도구입니다.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#console">판독 콘솔 열기</a>
+      <a class="btn btn--ghost" href="data/report-sample.html">판독 보고서 예시</a>
+    </div>
+    <ul class="hero__meta">
+      <li>입력 <b>NAID · ADC · 범위</b></li>
+      <li>프레임 상한 <b>240/릴</b></li>
+      <li>출력 <b>몽타주 + JSONL + HTML</b></li>
+      <li>의존성 <b>표준 라이브러리</b></li>
+    </ul>
+  </section>
+
+  <section class="section shell" id="console" aria-labelledby="console-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Reading console</p>
+        <h2 id="console-title">셀을 누르면 그 장면의 시각이 나옵니다</h2>
+        <p class="section__desc">
+          아래 몽타주는 <b>합성 표본</b>입니다(실제 NARA 프레임이 아닙니다). 실제 도구는 같은 격자에
+          타임코드를 번인해, 셀 계산 없이 눈으로 시각을 읽게 합니다.
+        </p>
+      </div>
+      <p class="section__aside">번인은 ffmpeg <code>drawtext</code>로 각 프레임 좌상단에 새깁니다. 폰트 문제로 실패하면 번인 없이 추출하고 그 사실을 로그에 남깁니다.</p>
+    </div>
+
+    <div class="console">
+      <div class="console__bar">
+        <span class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="console__title">montages/111-ADC-10455.jpg</span>
+        <span class="badge" id="badge">불러오는 중…</span>
+      </div>
+
+      <div class="viewer">
+        <div class="frame">
+          <img id="montage" src="data/montage-sample.jpg" width="1920" height="270" alt="합성 몽타주 표본 — 8열 2행, 각 셀에 타임코드">
+          <div class="cells" id="cells" role="group" aria-label="몽타주 셀 선택"></div>
+        </div>
+      </div>
+      <div class="viewer__read" id="read" aria-live="polite">
+        <span>셀을 눌러 시각을 확인하세요.</span>
+      </div>
+      <div class="console__foot">
+        <span id="foot">—</span>
+        <span>· 합성 표본: 실제 릴 프레임이 아닙니다</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption style="text-align:left;padding:12px 16px;color:var(--ink-3);font-size:13px">
+          표본 릴 4건 — 10455·9708·10467은 실측 사례의 수치를 옮긴 것이고, 4번째는 조회 실패 처리 예시입니다.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">식별자</th>
+            <th scope="col">제목</th>
+            <th scope="col">상태</th>
+            <th scope="col">길이</th>
+            <th scope="col">프레임</th>
+            <th scope="col">NAID</th>
+            <th scope="col">비고</th>
+          </tr>
+        </thead>
+        <tbody id="reels"></tbody>
+      </table>
+    </div>
+
+    <p class="ethic">
+      <b>윤리 고지</b> — 판독 대상에는 전쟁 피해자가 포함될 수 있습니다. 프레임·몽타주·보고서는
+      연구 목적 내부 검토용으로만 다루고, 공개·게재 시 소장기관 이용조건과 피해자 존엄 원칙
+      (실명·이미지 취급 제한)을 준수해야 합니다.
+    </p>
+  </section>
+
+  <section class="section shell" id="plan" aria-labelledby="plan-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Sizing</p>
+        <h2 id="plan-title">간격과 폭이 곧 비용입니다</h2>
+        <p class="section__desc">
+          스트리밍이라도 프레임을 많이 뽑으면 시간과 회선이 듭니다. 장릴은 프레임 상한(240)에 걸리면
+          간격이 자동으로 늘어납니다. 값을 움직여 보세요.
+        </p>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div class="calc__form">
+        <div class="field">
+          <label for="dur">릴 길이</label>
+          <div class="row">
+            <input id="dur" type="range" min="60" max="7200" step="30" value="600">
+            <output id="dur-out" for="dur">10.0분</output>
+          </div>
+        </div>
+        <div class="field">
+          <label for="iv">프레임 간격</label>
+          <div class="row">
+            <input id="iv" type="range" min="2" max="30" step="1" value="8">
+            <output id="iv-out" for="iv">8초</output>
+          </div>
+        </div>
+        <div class="field">
+          <label for="w">셀 가로 폭</label>
+          <div class="row">
+            <input id="w" type="range" min="160" max="960" step="20" value="360">
+            <output id="w-out" for="w">360px</output>
+          </div>
+        </div>
+        <p class="calc__note" id="c-note" hidden></p>
+      </div>
+
+      <div class="calc__out">
+        <dl>
+          <div>
+            <dt>추출 프레임</dt>
+            <dd><span id="c-frames">—</span><small>장</small></dd>
+          </div>
+          <div>
+            <dt>몽타주 격자</dt>
+            <dd><span id="c-grid">—</span></dd>
+          </div>
+          <div>
+            <dt>몽타주 크기</dt>
+            <dd style="font-size:18px"><span id="c-size">—</span><small>px</small></dd>
+          </div>
+          <div>
+            <dt>몽타주 용량(근사)</dt>
+            <dd><span id="c-weight">—</span><small>MB</small></dd>
+          </div>
+        </dl>
+        <p class="calc__note" style="border-color:var(--jade);background:var(--jade-soft);color:#cbe5da">
+          같은 릴 원본은 수백 MB입니다. 몽타주 1장이면 원본의 1% 미만으로 1차 판독이 끝납니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" id="workflow" aria-labelledby="wf-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Workflow</p>
+        <h2 id="wf-title">넓게 훑고, 좁혀 들어갑니다</h2>
+      </div>
+      <p class="section__aside">대량 탐색은 2단계가 효율적입니다. 1단계 결과 <code>report.html</code>에서 유력 릴을 고릅니다.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h3>1단계 — 광역 스크리닝</h3>
+        <p>긴 간격(12초)·낮은 해상도(360px)로 범위 전체를 훑습니다. <code>--adc-range 10400 10470</code>. 결과 보고서에서 후보를 추립니다.</p>
+      </li>
+      <li>
+        <h3>2단계 — 정밀 재판독</h3>
+        <p>유력 릴만 <code>--interval 3 --width 640 --no-resume</code>으로 다시 봅니다. 필요한 구간은 ffmpeg로 원본 클립을 잘라 확인합니다.</p>
+      </li>
+      <li>
+        <h3>이어하기</h3>
+        <p>중단되어도 같은 명령을 다시 실행하면 <code>scan_log.jsonl</code> 기준으로 실패·미처리 릴만 이어서 처리합니다.</p>
+      </li>
+      <li>
+        <h3>보고</h3>
+        <p><code>report.html</code>에 몽타주·메타데이터·NARA 카탈로그 링크가 한 번에 정리됩니다. 실패 릴은 사유가 남습니다.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section shell" id="cli" aria-labelledby="cli-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Quickstart</p>
+        <h2 id="cli-title">ffmpeg만 있으면 됩니다</h2>
+      </div>
+    </div>
+
+    <div class="split">
+      <pre><code><span class="c"># 설치 (외부 파이썬 패키지 없음)</span>
+git clone https://github.com/changgi/cbi-reel-scanner
+cd cbi-reel-scanner
+pip install -e <span class="s">"."</span>
+
+<span class="c"># ADC 번호로 판독 / 범위 일괄</span>
+reel-scan --adc 9705 9706 9707
+reel-scan --adc-range 10400 10470 --interval 12
+
+<span class="c"># NAID 직접 + 정밀</span>
+reel-scan --naid 24217 --interval 4 --width 480
+
+<span class="c"># 회선 불안정 시 통째 수신 후 처리</span>
+reel-scan --adc 9708 --download --sleep 5
+
+<span class="c"># 설치 없이 단일 파일로</span>
+python cbi_reel_scanner.py --adc 9705 9706</code></pre>
+      <ul class="notes">
+        <li><b>출력</b> <code>montages/</code>에 릴당 몽타주 1장, <code>scan_log.jsonl</code>, <code>report.html</code>.</li>
+        <li><b>예절 간격</b> 기본 <code>--sleep 2</code>. 프록시 과호출이 의심되면 5초로 늘려 재실행(이어하기로 실패분만 재시도).</li>
+        <li><b>폰트</b> 타임코드 번인은 시스템 폰트를 찾아 씁니다. 없으면 번인 없이 추출하고 로그에 남깁니다.</li>
+        <li><b>ADC 역조회</b> 카탈로그 <code>q="111-ADC-번호"</code> 정확 검색 우선, 실패 시 NAID 근사(−13762) 폴백.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section shell" id="skills" aria-labelledby="skills-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Skills &amp; harness</p>
+        <h2 id="skills-title">판독도 절차가 남아야 재현됩니다</h2>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="card__tag">skills/reel-screening</span>
+        <h3>2단계 스크리닝 스킬</h3>
+        <p>범위 설정 → 1차 스크리닝 → 후보 선정 → 정밀 재판독까지, 사람이 판단할 지점을 명시한 절차.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">skills/archive-film-ethics</span>
+        <h3>필름 자료 윤리 스킬</h3>
+        <p>피해자 장면 취급, 공개·게재 기준, 소장기관 이용조건 확인 순서.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">scripts/quality_gate.py</span>
+        <h3>품질 하네스</h3>
+        <p>API 파싱·간격 계산·보고서 생성·윤리 문구·문서 규칙을 한 명령으로 검사합니다.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p style="margin:0">
+      <strong>cbi-reel-scanner</strong> · MIT License · © <span id="year">2026</span> 송창기
+    </p>
+    <nav class="footer__links" aria-label="바깥 링크">
+      <a href="https://github.com/changgi/cbi-reel-scanner">저장소</a>
+      <a href="https://catalog.archives.gov/">NARA 카탈로그</a>
+      <a href="data/report-sample.html">보고서 예시</a>
+      <a href="https://ffmpeg.org/">ffmpeg</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
